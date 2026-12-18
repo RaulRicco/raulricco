@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const alpha = 0.15 + Math.sin(t + dot.x * 0.01) * 0.08;
         ctx.beginPath();
         ctx.arc(dot.x, dot.baseY + wave, 1.4, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 71, 87, ${Math.max(0.05, alpha)})`;
+        ctx.fillStyle = `rgba(228, 233, 240, ${Math.max(0.04, alpha * 0.6)})`;
         ctx.fill();
       });
       requestAnimationFrame(draw);
