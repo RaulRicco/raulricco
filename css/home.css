@@ -96,10 +96,11 @@ p, li, label, small, figcaption, blockquote { text-wrap: pretty; }
 .hero-body {
   position: relative; z-index: 2; flex: 1; width: 100%;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 40px;
-  padding-bottom: clamp(32px, 6vh, 64px);
+  padding-bottom: clamp(20px, 3.5vh, 40px);
 }
 .hero-left { display: flex; flex-direction: column; gap: 24px; max-width: 520px; }
 .hero h1 { font-size: clamp(32px, 3.3vw, 52px); line-height: 1.02; }
+.hero h1 .h1-tail { color: var(--muted); }
 .hero-left p { color: var(--muted); font-size: 18px; max-width: 24em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .hero-right { justify-self: end; text-align: right; max-width: 380px; display: flex; flex-direction: column; gap: 16px; }
