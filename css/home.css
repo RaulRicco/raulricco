@@ -110,7 +110,7 @@ p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: aut
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 40px;
   padding-bottom: clamp(20px, 3.5vh, 40px);
 }
-.hero-left { display: flex; flex-direction: column; gap: 24px; max-width: 520px; }
+.hero-left { display: flex; flex-direction: column; gap: 24px; max-width: 620px; }
 .hero h1 { font-size: clamp(32px, 3.3vw, 52px); line-height: 1.02; }
 .hero h1 .h1-tail { color: var(--muted); }
 .hero-left p { color: var(--muted); font-size: 18px; max-width: 24em; }
@@ -228,15 +228,15 @@ p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: aut
   .hero-body { grid-template-columns: minmax(0, 1fr); align-content: end; }
   .hero-left { gap: 18px; }
   .hero-right { display: none; }
-  /* Foto sobe: a mesa (80% da imagem) fica logo acima de onde o texto começa */
+  /* Foto encaixada entre o logo e o texto: do topo da cabeça (28%) às mãos (80%), rosto ao centro.
+     --foto-top e --foto-h vêm de js/home.js, medidos em cada aparelho. */
   .hero-photo {
-    inset: 0 auto auto 50%; translate: -50% 0;
-    width: min(100%, calc((100svh - var(--texto, 370px)) * 1.25 * .5625));
-    height: calc((100% - var(--texto, 370px)) * 1.25);
-    object-position: 50% 80%; filter: saturate(.9);
-    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    inset: auto; left: 50%; top: var(--foto-top, 40px); translate: -47.6% 0;
+    height: var(--foto-h, 70%); width: auto; max-width: none; aspect-ratio: 756 / 1344;
+    filter: saturate(.9);
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 92%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 92%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
     mask-composite: intersect;
   }
   .hero::after {
@@ -256,11 +256,6 @@ p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: aut
   .contact h2 { font-size: clamp(28px, 8.4vw, 40px); }
   .hero-left p { font-size: 16px; }
   .hero h1 { font-size: min(32px, 8.2vw); }
-  .hero-photo {
-    width: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-    mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  }
   .btn { min-height: 52px; }
   .fab .label-long { display: none; }
 }

@@ -24,14 +24,20 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // ── Hero no celular: a foto sobe até a mesa ficar logo acima do texto ──
+  // ── Hero no celular: a foto cabe entre o logo e o texto, rosto ao centro ──
+  // Da imagem, 28% (acima da cabeça) a 80% (mãos no teclado) ocupam o espaço livre.
+  var heroEl = document.querySelector('.hero');
+  var heroHead = heroEl && heroEl.querySelector('.header');
   var heroBody = document.querySelector('.hero-body');
   var heroLeft = document.querySelector('.hero-left');
-  var heroEl = document.querySelector('.hero');
-  if (heroBody && heroLeft && heroEl) {
+  if (heroEl && heroHead && heroBody && heroLeft) {
     var fitPhoto = function () {
-      var texto = heroEl.offsetHeight - (heroBody.offsetTop + heroLeft.offsetTop) + 16;
-      heroEl.style.setProperty('--texto', texto + 'px');
+      var top = heroHead.offsetHeight + 4;
+      var bottom = heroBody.offsetTop + heroLeft.offsetTop - 12;
+      // Em telas baixas a foto não encolhe abaixo de 85% da largura: as mãos passam por trás do título, o rosto nunca.
+      var h = Math.max((bottom - top) / 0.52, heroEl.offsetWidth * 0.85 / 0.5625);
+      heroEl.style.setProperty('--foto-h', Math.round(h) + 'px');
+      heroEl.style.setProperty('--foto-top', Math.round(top - 0.28 * h) + 'px');
     };
     fitPhoto();
     window.addEventListener('resize', fitPhoto);
