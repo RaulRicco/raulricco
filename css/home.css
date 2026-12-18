@@ -28,6 +28,10 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
 h1, h2, h3, p { margin: 0; }
+/* Sem palavras órfãs (reforço em js/sem-orfas.js) */
+h1, h2, h3, h4, .caps, summary, .faq-question, button, .btn { text-wrap: balance; }
+p, li, label, small, figcaption, blockquote { text-wrap: pretty; }
+
 
 .wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--pad); }
 .caps { font-weight: 800; font-stretch: 115%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; }
@@ -98,7 +102,7 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 { font-size: clamp(32px, 3.3vw, 52px); line-height: 1.02; }
 .hero-left p { color: var(--muted); font-size: 18px; max-width: 24em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.hero-right { justify-self: end; text-align: right; max-width: 300px; display: flex; flex-direction: column; gap: 16px; }
+.hero-right { justify-self: end; text-align: right; max-width: 380px; display: flex; flex-direction: column; gap: 16px; }
 .hero-right h2 { font-size: clamp(26px, 2.4vw, 38px); }
 .hero-right p { color: var(--muted); font-size: 16px; }
 

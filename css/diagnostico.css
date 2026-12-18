@@ -26,6 +26,10 @@ a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 h1, h2, h3, h4, p { margin: 0; }
+/* Sem palavras órfãs (reforço em js/sem-orfas.js) */
+h1, h2, h3, h4, .caps, summary, .faq-question, button, .btn { text-wrap: balance; }
+p, li, label, small, figcaption, blockquote { text-wrap: pretty; }
+
 h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; }
 
 .container { max-width: 1360px; margin: 0 auto; padding-inline: var(--pad); }
