@@ -1,4 +1,4 @@
-/* Home — paleta PRUMO (60·30·10), minimalismo, hero retrato heroico (2026-12) */
+/* Home — paleta PRUMO (60·30·10), minimalismo, hero com foto de fundo (2026-12) */
 :root {
   --base: #0F1A2B;      /* 60% Azul Custódia — fundo */
   --base-2: #14223A;    /* variação de superfície (mesma família) */
@@ -92,16 +92,18 @@ p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: aut
 .header-cta { justify-self: end; }
 .header-cta .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
 
-.hero-portrait {
-  position: absolute; z-index: -1; left: 50%; top: 40px; translate: -50% 0;
-  height: min(80%, 820px); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 58%, transparent 92%), linear-gradient(to right, transparent 4%, #000 28%, #000 72%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 58%, transparent 92%), linear-gradient(to right, transparent 4%, #000 28%, #000 72%, transparent 96%);
-  mask-composite: intersect;
+.hero-photo {
+  position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 35%;
+  filter: saturate(.85) brightness(.9);
 }
-/* Foto provisória: puxa para o azul até a versão "herói" chegar. Remover a classe quando trocar. */
-.hero-portrait.is-temp { filter: grayscale(1) contrast(1.15) brightness(.78); mix-blend-mode: luminosity; }
+/* Véu azul: garante leitura do texto e puxa a foto para a paleta */
+.hero::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, var(--base) 0%, rgba(15, 26, 43, .88) 20%, rgba(15, 26, 43, .25) 55%, rgba(15, 26, 43, .6) 100%),
+    linear-gradient(to right, rgba(15, 26, 43, .85) 0%, rgba(15, 26, 43, .35) 45%, rgba(15, 26, 43, 0) 70%);
+}
 
 .hero-body {
   position: relative; z-index: 2; flex: 1; width: 100%;
@@ -226,7 +228,10 @@ p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: aut
   .hero-body { grid-template-columns: minmax(0, 1fr); align-content: end; }
   .hero-left { gap: 18px; }
   .hero-right { display: none; }
-  .hero-portrait { top: 64px; height: 56%; opacity: .9; }
+  .hero-photo { object-position: 50% 30%; filter: saturate(.9); }
+  .hero::after {
+    background: linear-gradient(to top, var(--base) 0%, rgba(15, 26, 43, .92) 36%, rgba(15, 26, 43, .12) 56%, rgba(15, 26, 43, .45) 100%);
+  }
   .intro { grid-template-columns: minmax(0, 1fr); }
   .service { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .service p { grid-column: auto; }
