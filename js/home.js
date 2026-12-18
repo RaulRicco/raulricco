@@ -24,6 +24,21 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  // ── Hero no celular: a foto sobe até a mesa ficar logo acima do texto ──
+  var heroBody = document.querySelector('.hero-body');
+  var heroLeft = document.querySelector('.hero-left');
+  var heroEl = document.querySelector('.hero');
+  if (heroBody && heroLeft && heroEl) {
+    var fitPhoto = function () {
+      var texto = heroEl.offsetHeight - (heroBody.offsetTop + heroLeft.offsetTop) + 16;
+      heroEl.style.setProperty('--texto', texto + 'px');
+    };
+    fitPhoto();
+    window.addEventListener('resize', fitPhoto);
+    window.addEventListener('load', fitPhoto);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPhoto);
+  }
+
   // ── CTA fixo: aparece depois da abertura ──
   var fab = document.querySelector('.fab');
   var hero = document.querySelector('.hero');
