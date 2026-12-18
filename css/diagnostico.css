@@ -30,6 +30,17 @@ h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3, h4, .caps, summary, .faq-question, button, .btn { text-wrap: balance; }
 p, li, label, small, figcaption, blockquote { text-wrap: pretty; }
 
+/* Página travada na largura da tela: nada vaza nem arrasta para os lados */
+html { overflow-x: clip; overscroll-behavior-x: none; }
+body { overscroll-behavior-x: none; overflow-wrap: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; }
+
+/* Texto justificado nas duas margens, com hifenização em português */
+p, li, dd, blockquote { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+/* Frase de destaque em letra grande: justificar abre buracos, fica à esquerda */
+.problem-closer { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.quiz-success p { text-align: center; text-align-last: center; }
+
 h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; }
 
 .container { max-width: 1360px; margin: 0 auto; padding-inline: var(--pad); }
@@ -39,7 +50,7 @@ h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; 
 .section { padding-block: var(--section); }
 .section + .section { padding-top: 0; }
 .section-head { margin-bottom: clamp(40px, 5vw, 72px); }
-.section-title { font-size: clamp(34px, 4.8vw, 72px); max-width: 14em; }
+.section-title { font-size: clamp(28px, 4.8vw, 72px); max-width: 14em; }
 
 /* ── Botões ── */
 .btn {
@@ -106,7 +117,7 @@ h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; 
 .offer-card { background: var(--base-2); color: var(--ice); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .offer-main { padding: clamp(32px, 5vw, 72px); }
 .offer-main .eyebrow { color: var(--muted); margin-bottom: 24px; }
-.offer-main h2 { font-size: clamp(28px, 3.4vw, 50px); margin-bottom: 36px; max-width: 12em; }
+.offer-main h2 { font-size: clamp(24px, 3.4vw, 50px); margin-bottom: 36px; max-width: 12em; }
 .offer-bullets { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 20px; }
 .offer-bullets li { display: flex; gap: 20px; align-items: baseline; font-size: 18px; }
 .offer-bullets .num { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--ice); color: var(--ice); border-radius: 50%; font-weight: 700; font-size: 15px; transform: translateY(-2px); }
@@ -175,7 +186,7 @@ h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; 
 /* ── Telas menores ── */
 @media (max-width: 1000px) {
   .problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .solution, .offer-card { grid-template-columns: 1fr; }
+  .solution, .offer-card { grid-template-columns: minmax(0, 1fr); }
   .solution-photo { max-width: 460px; }
 }
 @media (max-width: 600px) {
@@ -183,8 +194,8 @@ h1, h2, h3, h4 { font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; 
   .nav-logo img { height: 18px; }
   .nav-cta { padding: 8px 14px; font-size: 13px; min-height: 40px; }
   .hero { padding-top: 120px; }
-  .hero-metrics { grid-template-columns: 1fr; gap: 24px; }
-  .problem-grid { grid-template-columns: 1fr; }
+  .hero-metrics { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .problem-grid { grid-template-columns: minmax(0, 1fr); }
   .problem-card { min-height: 0; }
   .problem-card .icon { padding-bottom: 12px; }
   .btn-lg { width: 100%; }

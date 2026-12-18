@@ -121,6 +121,12 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.addEventListener('click', openQuiz);
   });
   document.getElementById('quizClose').addEventListener('click', closeQuiz);
+
+  // Vindo da home (diagnostico.html#quiz): abre o formulário na hora
+  if (window.location.hash === '#quiz' || params.get('quiz') === '1') {
+    openQuiz();
+    history.replaceState(null, '', window.location.pathname + window.location.search.replace(/([?&])quiz=1&?/, '$1').replace(/[?&]$/, ''));
+  }
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeQuiz();
   });
