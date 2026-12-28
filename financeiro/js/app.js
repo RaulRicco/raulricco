@@ -739,7 +739,8 @@ ROUTES.cartoes = {
       const total = Calc.invoiceTotal(card.id, inv);
       const pay = Calc.invoicePayment(card.id, inv);
       const due = Calc.invoiceDue(card, inv);
-      const closeDate = `${card.dueDay > card.closeDay ? inv : addYm(inv, -1)}-${pad(card.closeDay)}`;
+      const cyc = Calc.cycleOf(card, inv);
+      const closeDate = `${cyc.dueDay > cyc.closeDay ? inv : addYm(inv, -1)}-${pad(cyc.closeDay)}`;
       const status = pay?.paid ? '<span class="badge b-success">Paga</span>' : due < todayStr() ? '<span class="badge b-danger">Vencida</span>' : todayStr() > closeDate ? '<span class="badge b-warning">Fechada</span>' : '<span class="badge b-primary">Aberta</span>';
       invoiceHtml = `
         <div class="card">

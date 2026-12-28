@@ -222,16 +222,26 @@ const Store = {
 const Calc = {
   /** Mês de fatura de uma compra no cartão (YYYY-MM). Compra após o fechamento cai na fatura seguinte. */
   invoiceOf(card, date) {
+    // card.cycles: ciclos antigos do cartão [{ until: 'YYYY-MM-DD', lastInvoice: 'YYYY-MM', closeDay, dueDay }], em ordem.
+    // Compras até `until` seguem aquele ciclo; as demais seguem o ciclo atual (card.closeDay/dueDay),
+    // nunca antes de card.firstInvoice (o banco pode pular um mês na troca de vencimento).
+    const old = (card.cycles || []).find((c) => date <= c.until);
+    const cfg = old || card;
     const d = Number(date.slice(8, 10));
     const base = ym(date);
     // fatura referenciada pelo mês do vencimento
-    const closeMonth = d > card.closeDay ? addYm(base, 1) : base;
-    return card.dueDay <= card.closeDay ? addYm(closeMonth, 1) : closeMonth;
+    const closeMonth = d > cfg.closeDay ? addYm(base, 1) : base;
+    const inv = cfg.dueDay <= cfg.closeDay ? addYm(closeMonth, 1) : closeMonth;
+    return !old && card.firstInvoice && inv < card.firstInvoice ? card.firstInvoice : inv;
+  },
+  /** Ciclo (fechamento/vencimento) que vale para a fatura do mês invYm. */
+  cycleOf(card, invYm) {
+    return (card.cycles || []).find((c) => invYm <= c.lastInvoice) || card;
   },
   invoiceDue(card, invYm) {
     const [y, m] = invYm.split('-').map(Number);
     const last = new Date(y, m, 0).getDate();
-    return `${invYm}-${pad(Math.min(card.dueDay, last))}`;
+    return `${invYm}-${pad(Math.min(this.cycleOf(card, invYm).dueDay, last))}`;
   },
   invoiceItems(cardId, invYm) {
     const card = Store.get('cards', cardId);
